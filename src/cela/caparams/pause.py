@@ -1,4 +1,4 @@
-from config import Config
+from cela.config import Config
 class Pause:
     
     def __init__(self, paused: bool = False, message: str | None = None):

@@ -1,9 +1,9 @@
-from parsing.rule_parse import RuleParse
-from config import Config
+from cela.parsing.rule_parse import RuleParse
+from cela.config import Config
 import numpy as np
 
-from cellular_automaton.rule import Rule
-from randomisation.random_seed import RandomSeed
+from cela.cellular_automaton.rule import Rule
+from cela.randomisation.random_seed import RandomSeed
 
 def random_symbols(exclude: str | None = None) -> str:
     symbols = np.array([

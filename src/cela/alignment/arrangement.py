@@ -1,5 +1,5 @@
 from __future__ import annotations
-from alignment.window_calc import Size, Offset
+from cela.alignment.window_calc import Size, Offset
 from enum import Enum, auto
 
 class Arrangment(Enum):

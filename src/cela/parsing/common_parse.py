@@ -1,12 +1,12 @@
-from render.colors import HslColor
-from alignment.arrangement import Arrangment
-from parsing.render_parse import RenderParse
-from alignment.window_calc import Offset
-from parsing.utils_parse import UtilsParse
-from config import Config
-from parsing.rule_parse import RuleParse
-from cellular_automaton.rule import Rule
-from parsing.figure_parse import FigureParse, Cell
+from cela.render.colors import HslColor
+from cela.alignment.arrangement import Arrangment
+from cela.parsing.render_parse import RenderParse
+from cela.alignment.window_calc import Offset
+from cela.parsing.utils_parse import UtilsParse
+from cela.config import Config
+from cela.parsing.rule_parse import RuleParse
+from cela.cellular_automaton.rule import Rule
+from cela.parsing.figure_parse import FigureParse, Cell
 import argparse
 
 class CommonParse():

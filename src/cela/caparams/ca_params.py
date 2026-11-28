@@ -1,20 +1,20 @@
 from __future__ import annotations
-from randomisation.random_seed import RandomSeed
-from render.colors import ColorManager
+from cela.randomisation.random_seed import RandomSeed
+from cela.render.colors import ColorManager
 from numpy.typing import NDArray
-from caparams.pause import Pause
-from caparams.stuck_behaviour import StuckBehaviour
-from alignment.window_calc import Offset, Size
+from cela.caparams.pause import Pause
+from cela.caparams.stuck_behaviour import StuckBehaviour
+from cela.alignment.window_calc import Offset, Size
 
 
 import curses
 
 import numpy as np
 
-from cellular_automaton.figure import Figure
-from cellular_automaton.rule import Rule
-from config import Config
-from randomisation.randoms import random_symbols, random_rule
+from cela.cellular_automaton.figure import Figure
+from cela.cellular_automaton.rule import Rule
+from cela.config import Config
+from cela.randomisation.randoms import random_symbols, random_rule
 
 
 class Caparams():

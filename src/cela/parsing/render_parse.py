@@ -1,7 +1,7 @@
-from render.colors import HslColor, RgbColor
-from parsing.utils_parse import UtilsParse
-from alignment.arrangement import Arrangment
-from alignment.window_calc import Offset
+from cela.render.colors import HslColor, RgbColor
+from cela.parsing.utils_parse import UtilsParse
+from cela.alignment.arrangement import Arrangment
+from cela.alignment.window_calc import Offset
 
 
 class RenderParse:

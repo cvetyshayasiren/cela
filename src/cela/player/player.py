@@ -1,14 +1,14 @@
-from config import Config
-from player.history import PlayerHistory
-from parsing.arg_builder import ArgBuilder
+from cela.config import Config
+from cela.player.history import PlayerHistory
+from cela.parsing.arg_builder import ArgBuilder
 import curses
 import numpy as np
 
-from caparams.ca_params import Caparams
-from caparams.stuck_behaviour import StuckBehaviour
-from render.colors import ColorManager
-from render.render import Render
-from randomisation.randoms import random_symbols, random_rule
+from cela.caparams.ca_params import Caparams
+from cela.caparams.stuck_behaviour import StuckBehaviour
+from cela.render.colors import ColorManager
+from cela.render.render import Render
+from cela.randomisation.randoms import random_symbols, random_rule
 
 class Player:
 

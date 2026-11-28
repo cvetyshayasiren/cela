@@ -1,8 +1,8 @@
-from alignment.window_calc import Size
-from config import Config
-from cellular_automaton.rule import Rule
+from cela.alignment.window_calc import Size
+from cela.config import Config
+from cela.cellular_automaton.rule import Rule
 import numpy as np
-from randomisation.random_seed import RandomSeed
+from cela.randomisation.random_seed import RandomSeed
 
 
 class Figure:

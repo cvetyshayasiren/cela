@@ -1,11 +1,11 @@
 from __future__ import annotations
-from render.colors import ColorManager
-from alignment.window_calc import Size
+from cela.render.colors import ColorManager
+from cela.alignment.window_calc import Size
 
 from enum import Enum, auto
-from config import Config
+from cela.config import Config
 import curses
-from caparams.ca_params import Caparams
+from cela.caparams.ca_params import Caparams
 
 class Tips:
 

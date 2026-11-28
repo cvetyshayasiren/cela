@@ -1,8 +1,8 @@
 from __future__ import annotations
-from alignment.window_calc import Size
-from parsing.utils_parse import UtilsParse
+from cela.alignment.window_calc import Size
+from cela.parsing.utils_parse import UtilsParse
 from dataclasses import dataclass
-from cellular_automaton.figure import Figure
+from cela.cellular_automaton.figure import Figure
 
 import ast
 import operator

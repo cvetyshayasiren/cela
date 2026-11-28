@@ -1,19 +1,43 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]  # >=77: SPDX license support (PEP 639)
 build-backend = "setuptools.build_meta"
 
 [project]
+# NOTE: the distribution name "cela" is taken on PyPI by an unrelated project.
+# Pick a new distribution name before the first PyPI release; the import
+# package and the `cela` command name stay as they are.
 name = "cela"
 version = "0.1.0"
 description = "A colorful cellular automaton that lives in your terminal"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [
     { name = "cvetyshayasiren" },
 ]
+keywords = [
+    "cellular-automaton",
+    "game-of-life",
+    "curses",
+    "terminal",
+    "tui",
+]
+classifiers = [
+    "Environment :: Console :: Curses",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: POSIX",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Artistic Software",
+    "Topic :: Games/Entertainment :: Simulation",
+]
 dependencies = [
     "numpy>=1.24",
+    "windows-curses; sys_platform == 'win32'",
 ]
 
 [project.urls]
@@ -21,17 +45,7 @@ Homepage = "https://github.com/cvetyshayasiren/cela"
 Issues = "https://github.com/cvetyshayasiren/cela/issues"
 
 [project.scripts]
-cela = "cela:main"
+cela = "cela.cli:main"
 
-[tool.setuptools]
-py-modules = ["cela", "config", "debug"]
-packages = [
-    "alignment",
-    "caparams",
-    "cellular_automaton",
-    "parsing",
-    "player",
-    "randomisation",
-    "render",
-    "utils",
-]
+[tool.setuptools.packages.find]
+where = ["src"]

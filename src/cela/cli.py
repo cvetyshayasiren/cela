@@ -1,10 +1,10 @@
 import argparse
 import curses
 
-from parsing.arg_parser import arg_parser, args_to_params
-from player.player import Player
-from render.colors import ColorManager
-from randomisation.random_seed import RandomSeed
+from cela.parsing.arg_parser import arg_parser, args_to_params
+from cela.player.player import Player
+from cela.render.colors import ColorManager
+from cela.randomisation.random_seed import RandomSeed
 
 
 def main():

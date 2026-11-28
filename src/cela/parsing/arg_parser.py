@@ -1,21 +1,21 @@
-from render.colors import ColorManager
-from caparams.pause import Pause
-from config import Config
+from cela.render.colors import ColorManager
+from cela.caparams.pause import Pause
+from cela.config import Config
 from typing import cast
-from alignment.window_calc import Offset, Size
-from alignment.arrangement import Arrangment
-from parsing.common_parse import CommonParse
-from parsing.rule_parse import RuleParse
-from parsing.figure_parse import FigureParse
+from cela.alignment.window_calc import Offset, Size
+from cela.alignment.arrangement import Arrangment
+from cela.parsing.common_parse import CommonParse
+from cela.parsing.rule_parse import RuleParse
+from cela.parsing.figure_parse import FigureParse
 import argparse
 import curses
 
-from caparams.ca_params import Caparams
-from caparams.stuck_behaviour import StuckBehaviour
-from cellular_automaton.figure import Figure
-from cellular_automaton.rule import Rule
-from randomisation.randoms import random_symbols, random_rule, random_prepared_rule
-from randomisation.random_seed import RandomSeed
+from cela.caparams.ca_params import Caparams
+from cela.caparams.stuck_behaviour import StuckBehaviour
+from cela.cellular_automaton.figure import Figure
+from cela.cellular_automaton.rule import Rule
+from cela.randomisation.randoms import random_symbols, random_rule, random_prepared_rule
+from cela.randomisation.random_seed import RandomSeed
 
 def arg_parser() -> argparse.Namespace:
     parser = argparse.ArgumentParser(

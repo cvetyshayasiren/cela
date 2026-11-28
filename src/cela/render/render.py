@@ -1,11 +1,11 @@
 from __future__ import annotations
-from render.tips import Tips, TipsMode
-from render.colors import ColorManager
+from cela.render.tips import Tips, TipsMode
+from cela.render.colors import ColorManager
 import curses
 
 import numpy as np
 
-from caparams.ca_params import Caparams
+from cela.caparams.ca_params import Caparams
 
 
 class Render():

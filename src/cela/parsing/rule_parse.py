@@ -1,5 +1,5 @@
-from config import Config
-from cellular_automaton.rule import Rule
+from cela.config import Config
+from cela.cellular_automaton.rule import Rule
 
 
 class RuleParse:

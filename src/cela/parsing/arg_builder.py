@@ -1,7 +1,7 @@
-from render.colors import ColorManager
-from randomisation.random_seed import RandomSeed
-from caparams.ca_params import Caparams
-from cellular_automaton.figure import Figure
+from cela.render.colors import ColorManager
+from cela.randomisation.random_seed import RandomSeed
+from cela.caparams.ca_params import Caparams
+from cela.cellular_automaton.figure import Figure
 import numpy as np
 
 class ArgBuilder():

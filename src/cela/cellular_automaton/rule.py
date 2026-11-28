@@ -1,7 +1,7 @@
 from dataclasses import dataclass, field
 
 
-from config import Config
+from cela.config import Config
 from typing import Set, ClassVar
 
 @dataclass(slots = True)

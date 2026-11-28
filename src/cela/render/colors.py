@@ -1,12 +1,12 @@
 from __future__ import annotations
-from utils.calculations import coerce_in_int, coerce_in_float
+from cela.utils.calculations import coerce_in_int, coerce_in_float
 from functools import lru_cache
 
 from dataclasses import dataclass
 import curses
-from randomisation.random_seed import RandomSeed
+from cela.randomisation.random_seed import RandomSeed
 
-from config import Config
+from cela.config import Config
 
 
 class ColorManager:
