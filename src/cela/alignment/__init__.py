@@ -1,1 +1,1 @@
-"""Arrangement generation module."""
+"""Alignments package."""

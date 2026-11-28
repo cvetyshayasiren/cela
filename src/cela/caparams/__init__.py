@@ -1,1 +1,1 @@
-"""Cellular automaton parameters."""
+"""Caparams application package."""

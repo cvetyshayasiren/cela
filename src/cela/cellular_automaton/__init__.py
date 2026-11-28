@@ -1,1 +1,1 @@
-"""Cellular automaton module."""
+"""Cellular automaton package."""

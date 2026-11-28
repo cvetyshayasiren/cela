@@ -1,59 +1,30 @@
-"""Dataclass with all the program settings."""
 
-from dataclasses import dataclass
-
-
-@dataclass
 class Config:
-    """Dataclass with all the program settings."""
+    MIN_DELAY: int = 1
+    MAX_DELAY: int = 60_000
+    MAX_AGING: int = 100
+    MAX_RANDOM_AGING: int = 10
 
-    # game window settings
-    GAME_WIDTH: int = 120  # width of the game window
-    GAME_HEIGHT: int = 30  # height of the game window
+    MIN_DIMENSION: int = 1
+    MAX_DIMENSION: int = 400
 
-    # command line settings
-    TERMINAL_WIDTH: int = 95  # approximate width of the terminal
-    TERMINAL_HEIGHT: int = 40  # approximate height of the terminal
-    RIGHT_PART_WIDTH: int = 33  # width of the right part with commands
+    TIPS_HEIGHT_FRACTION: float = 0.8
 
-    # settings for displaying the automaton
-    DELAY_BETWEEN_ITERATIONS: float = 0.2  # delay between iterations
-    DELAY_IN_PAUSED_MODE: float = 0.1  # delay if the game is paused
+    DEFAULT_HISTORY_SIZE: int = 10
 
-    # settings for the initial random arrangement
-    RANDOM_ALIVE_FRACTION: float = 0.15  # fraction of living cells
+    BASE_SYMBOLS_LIST: list[str] = [" ", "■"]
 
-    # settings for the "stuck" mode
-    PERIOD: int = 15  # period of cell repetition
-    STUCK_BEHAVIOUR: str = "pause"  # pause/continue/stop
+    DEFAULT_PAUSE_STRING: str = "PAUSED.."
 
-    # other settings
-    SEED: int | None = None  # seed for random generation
-    DELIMITER: str = ", "  # delimiter for rule sets
-    RESET_COLOR: str = "\033[0m"  # resets all colors
-    DEBUG: bool = False  # debug mode
+    MIN_SATURATION: float = 0.4
+    MAX_SATURATION: float = 1.0
+    MIN_LIGHTNESS: float = 0.4
+    MAX_LIGHTNESS: float = 1.0
+    BG_SATURATION: float = 0.2
+    BG_LIGHTNESS: float = 0.2
 
-    # tips and rules
-    RULE_SETS: dict[str, list[list[int]]] = {
-        "gol": [[3], [2, 3]],  # game of life
-        "gof": [[2], [2]],  # seeds
-        "rr": [[1], [2]],  # replication rule
-        "rra": [[1, 2], [1, 2]],  # replication rule for one axis
-        "rrs": [[1, 2], [1, 2]],  # replication rule for one axis (symmetry)
-    }
-    RULE_SETS_NAMES: dict[str, str] = {
-        "gol": "Game of Life",
-        "gof": "Seeds",
-        "rr": "Replication",
-        "rra": "Replication (axis)",
-        "rrs": "Replication (symmetry)",
-    }
-    KEY_TIPS: dict[str, str] = {
-        "p": "pause/unpause",
-        "q": "quit",
-        "c": "change color",
-        "s": "surprise",
-        "r": "randomise rule",
-        "i": "invert cells",
-        "m": "multiply cells",
-    }
+    MIN_GRADIENT_STEP: float = 0.5 # hue degree
+    MAX_GRADIENT_STEP: float = 60.0  # hue degree
+
+    NO_CUSTOM_COLORS: str = "custom colors not allowed in this terminal"
+    NO_GRADIENTS: str = "gradients not allowed in this terminal"

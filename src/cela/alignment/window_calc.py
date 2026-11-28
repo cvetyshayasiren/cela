@@ -1,20 +1,22 @@
-"""Window size and offset dataclasses."""
+from __future__ import annotations
 
+import curses
+from dataclasses import dataclass, field
 
-from dataclasses import dataclass
-
-
-@dataclass(frozen=True)
+@dataclass
 class Size:
-    """Size of a window."""
+  width: int
+  height: int
 
-    width: int
-    height: int
-
-
-@dataclass(frozen=True)
+  def center(self) -> Offset:
+    return Offset(self.width//2, self.height//2)
+    
+  @staticmethod
+  def from_curses_window(window: curses.window) -> Size:
+    h, w = window.getmaxyx()
+    return Size(width=w, height=h)
+    
+@dataclass
 class Offset:
-    """Offset of a window."""
-
-    x: int
-    y: int
+  x: int = field(default_factory=lambda: 0)
+  y: int = field(default_factory=lambda: 0)

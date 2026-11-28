@@ -1,8 +1,12 @@
-"""Debugging utilities."""
+import curses
+import logging
 
-from typing import Any
 
+def printd(message: str):
+    debug_win = curses.newwin(5, 50, 0, 0)
+    debug_win.addstr(0, 0, str(message))
+    debug_win.refresh()
 
-def debug(*args: Any) -> None:
-    """Print debug information."""
-    print("\033[93m[DEBUG]\033[0m", *args)
+def printl(message: str):
+    logging.basicConfig(filename="debug.log", level=logging.DEBUG)
+    logging.debug(f"log: {message}")

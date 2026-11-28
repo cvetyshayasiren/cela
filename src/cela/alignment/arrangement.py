@@ -1,56 +1,49 @@
-"""Arrangement and window generation."""
-
+from __future__ import annotations
 from cela.alignment.window_calc import Size, Offset
+from enum import Enum, auto
 
+class Arrangment(Enum):
+  TOP_START = auto()
+  TOP_CENTER = auto()
+  TOP_END = auto()
+  CENTER_START = auto()
+  CENTER = auto()
+  CENTER_END = auto()
+  BOTTOM_START = auto()
+  BOTTOM_CENTER = auto()
+  BOTTOM_END = auto()
 
-class Arrangment:
-    """Arrangement and window generation."""
+  def align(self, outer_box: Size, inner_box: Size) -> Offset:
+    x, y = 0, 0
+    horizontal_centering = lambda: (outer_box.width - inner_box.width) // 2
+    vertical_centering = lambda: (outer_box.height - inner_box.height) // 2
+    horizontal_ending = lambda: outer_box.width - inner_box.width
+    vertical_ending = lambda: outer_box.height - inner_box.height
+  
+    match self:
+      case Arrangment.TOP_CENTER: x=horizontal_centering()
+      case Arrangment.TOP_END: x=horizontal_ending()
 
-    @staticmethod
-    def arrangement(
-        width: int,
-        height: int,
-        fraction: float,
-        size: Size,
-        offset: Offset,
-    ) -> tuple[list[str], int, int]:
-        """Arrangement generation."""
-        if fraction is None:
-            fraction = 0
-        if fraction > 1:
-            fraction = 1
-        if fraction < 0:
-            fraction = 0
+      case Arrangment.CENTER_START: y=vertical_centering()
+      case Arrangment.CENTER: x=horizontal_centering(); y=vertical_centering()
+      case Arrangment.CENTER_END: x=horizontal_ending(); y=vertical_centering()
 
-        if offset is None:
-            offset = Offset(0, 0)
-
-        if width is None:
-            width = size.width
-        if height is None:
-            height = size.height
-
-        width = min(width, size.width)
-        height = min(height, size.height)
-
-        x = (size.width - width) // 2 + offset.x
-        y = (size.height - height) // 2 + offset.y
-
-        if x < 0:
-            x = 0
-        if y < 0:
-            y = 0
-
-        if x + width > size.width:
-            width = size.width - x
-        if y + height > size.height:
-            height = size.height - y
-
-        arrangement = [" " * size.width for _ in range(size.height)]
-
-        for i in range(y, y + height):
-            for j in range(x, x + width):
-                if i == y or i == y + height - 1 or j == x or j == x + width - 1:
-                    arrangement[i] = arrangement[i][:j] + "*" + arrangement[i][j + 1 :]
-
-        return arrangement, x, y
+      case Arrangment.BOTTOM_START: y=vertical_ending()
+      case Arrangment.BOTTOM_CENTER: x=horizontal_centering(); y=vertical_ending()
+      case Arrangment.BOTTOM_END: x=horizontal_ending(); y=vertical_ending()
+      
+    return Offset(x,y)
+    
+  @staticmethod
+  def from_id(id: int) -> Arrangment:
+    match id:
+      case 1: return Arrangment.TOP_START
+      case 2: return Arrangment.TOP_CENTER
+      case 3: return Arrangment.TOP_END
+      case 4: return Arrangment.CENTER_START
+      case 5: return Arrangment.CENTER
+      case 6: return Arrangment.CENTER_END
+      case 7: return Arrangment.BOTTOM_START
+      case 8: return Arrangment.BOTTOM_CENTER
+      case 9: return Arrangment.BOTTOM_END
+    return Arrangment.CENTER

@@ -1,9 +1,5 @@
-"""CLI for launching cellular automaton."""
-
 import argparse
 import curses
-
-import numpy as np
 
 from cela.parsing.arg_parser import arg_parser, args_to_params
 from cela.player.player import Player
@@ -11,13 +7,20 @@ from cela.render.colors import ColorManager
 from cela.randomisation.random_seed import RandomSeed
 
 
-def main() -> None:
-    """Entry point of the cellular automaton."""
-    args = arg_parser.parse_args()
-    params = args_to_params(args)
+def main():
+    args = arg_parser()
+    RandomSeed.init(seed = args.seed)
+    output = curses.wrapper(run, args)
+    if(output): print(output)
+    
 
-    RandomSeed.set_seed(params.seed)
+def run(stdscr: curses.window, args: argparse.Namespace):
+    curses.curs_set(0)
+    ColorManager.initialise_random_colors()
+    caparams = args_to_params(stdscr = stdscr, args = args)
+    player = Player(caparams = caparams)
+    player.play()
+    return player.output
 
-    ColorManager().init_colors()
-
-    curses.wrapper(Player(params).play)
+if __name__ == "__main__":
+    main()
