@@ -1,1 +1,0 @@
-"""Player application package."""

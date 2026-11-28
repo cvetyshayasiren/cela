@@ -22,4 +22,4 @@ def lerp(start: float, end: float, fraction: float) -> float:
 def lerp_clamped(start: float, end: float, fraction: float) -> float:
   t = coerce_in_float(0.0, 1.0, fraction)
   return start + (end - start) * fraction
-   
+  

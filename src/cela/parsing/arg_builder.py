@@ -10,13 +10,13 @@ class ArgBuilder():
   def build_args_string(caparams: Caparams) -> str:
     args = (
       f"python cela.py -b -p -W {caparams.figure.width} -H {caparams.figure.height} -d {caparams.delay}"
-      f""" -r {caparams.rule.string} -s \"{caparams.get_symbols_string()}\" -S {caparams.seed}"""
+      f""" -r {caparams.rule.string} -s "{caparams.get_symbols_string()}" -S {caparams.seed}"""
       f""" -o {caparams.offset.x}:{caparams.offset.y}"""
     )
     if caparams.frame: args += f" --frame"
     args += f" --history_size {caparams.history_size}"
     if ColorManager.base_color is not None:
-      args += f""" --color \"{ColorManager.base_color.to_hex()}\""""
+      args += f""" --color "{ColorManager.base_color.to_hex()}\""""
     contains = ArgBuilder.figure_to_contains(figure=caparams.figure)
     if contains: args += f" --contain{contains}"
     return args

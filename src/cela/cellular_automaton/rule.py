@@ -22,6 +22,5 @@ class Rule:
         return f"{b}/{s}/{self.aging}"
 
 
-
         
         

@@ -25,7 +25,7 @@ def random_symbols(exclude: str | None = None) -> str:
         " ABCDEFGHIJKLMNOPQRSTUVWXYZ"
         " •·",
         " @#*o.",
-        " &$Xx+=;:.",
+        " &$Xx+=;:,.",
         " ▓▓▒▒░░",
         " -/|\\",
         " ╳╱╲",
